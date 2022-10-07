@@ -72,8 +72,7 @@ We think that the video format is the best way for the reader to go through the 
 
 ## Investigation creation
 This video is a step by step guide on how to create a new Windows investigation.
-
-<iframe src="https://player.vimeo.com/video/758009267?h=6b3e34aeb6&amp;badge=0&amp;autopause=0&amp;player_id=0&amp;app_id=58479" frameborder="0" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen style="position:absolute;top:0;left:0;width:100%;height:100%;" title="VolWeb - Windows Investigation Creation.mp4"></iframe>
+[![IMAGE ALT TEXT](https://vimeo.com/manage/videos/758009267)](https://vimeo.com/manage/videos/758009267 "Vimeo integration test")
 
 
 ## Tagging system
