@@ -72,7 +72,9 @@ We think that the video format is the best way for the reader to go through the 
 
 ## Investigation creation
 This video is a step by step guide on how to create a new Windows investigation.
-[![IMAGE ALT TEXT](https://vimeo.com/manage/videos/758009267)](https://vimeo.com/manage/videos/758009267 "Vimeo integration test")
+
+
+[Investigation Creation Video](https://vimeo.com/758009267)
 
 
 ## Tagging system
