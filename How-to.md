@@ -1,3 +1,1 @@
-# How-to - Topic 1
-
-# How-to - Topic 2
+# How-to - Contributing to VolWeb
