@@ -1,5 +1,4 @@
-# VolWeb 1.0.0-beta
-
+# VolWeb 4.0.0-alpha
 This wiki is describing the VolWeb application in order to help the potential contributors of the project.
 
 ## How the documentation is organized
