@@ -3,9 +3,11 @@
 In this tutorial, the reader will learn step by step how the VolWeb platform can be deployed.
 
 Volweb is fully dockerized and can be deployed in a production environment.
+
 In order to deploy Volweb, you should follow these steps:
 
 Download and install docker & docker-compose : https://docs.docker.com/compose/install/
+
 Download the latest release of VolWeb : https://github.com/k1nd0ne/VolWeb/releases
 
 Navigate to the VolWeb directory and edit the **./docker/secret/volweb.env** file and add the secret information.
