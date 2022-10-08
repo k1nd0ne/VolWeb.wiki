@@ -71,14 +71,14 @@ The Windows investigation capabilities of the platform are described in this tut
 We think that the video format is the best way for the reader to go through the tutorials quickly.
 
 ## Investigation creation
-This video is a step by step guide on how to create a new Windows investigation.
+[This video is a step by step guide on how to create a new Windows investigation.](https://vimeo.com/758009267)
 
 
-[Investigation Creation Video](https://vimeo.com/758009267)
+## Tagging and Reporting
+
+[This video is demonstrating the tagging capabilities of the framework and how to extract them from a Markdown auto-generated report.](https://vimeo.com/758314304)
 
 
-## Tagging system
-This video is demonstrating the tagging capabilities of the framework and how to extract them from a Markdown auto-generated report.
 
 ## String based IOCs system
 This video is demonstrating the VolWeb string based IOCs capabilities on a Windows investigation. The String based IOC feature is only available to the Windows investigation at time of writing.
