@@ -32,4 +32,4 @@ celery -A investigations worker --loglevel=INFO
 Once your feature has been developed, update the settings to production and test your code with the production docker-compose.yaml
 Don't forget to clean the case directory.
 
-**Volweb is in active development your features may take time to be integrated**  
+**VolWeb is in active development your features may take time to be integrated**  
