@@ -1,4 +1,4 @@
-# Tutorial - Installing and deploying VolWeb
+# 🛠 Tutorial - Installing and deploying VolWeb
 
 In this tutorial, the reader will learn step by step how the VolWeb platform can be deployed.
 
@@ -68,32 +68,32 @@ cd ./VolWeb/docker
 docker-compose down --rmi all --volumes
 ```
 
-# Tutorial - Windows investigations
+# 🛠 Tutorial - Windows investigations
 The Windows investigation capabilities of the platform are described in this tutorial.
 We think that the video format is the best way for the reader to go through the tutorials quickly.
 
-## Investigation creation
+## 🔨 Investigation creation
 [This video is a step by step guide on how to create a new Windows investigation.](https://vimeo.com/758009267)
 
 
-## Tagging and Reporting
+## 🖋 Tagging and Reporting
 
 [This video is demonstrating the tagging capabilities of the framework and how to extract them from a Markdown auto-generated report.](https://vimeo.com/758314304)
 
 
-## File reputation with Virus Total
+## 🧬 File reputation with Virus Total
 
 [This video is demonstrating how the analyst can check for a file reputation using the VirusTotal API](https://vimeo.com/780742758)
 
-## String based IOCs system
+## 🚨 String based IOCs system
 
 This video is demonstrating the VolWeb string based IOCs capabilities on a Windows investigation. The String based IOC feature is only available to the Windows investigation at time of writing.
 
 [This video presents how the analyst can look for string based IOCs.](https://vimeo.com/780693348)
 
 
-# Tutorial - Linux investigations
+# 🛠 Tutorial - Linux investigations
 
-## Investigation creation
+## 🔨 Investigation creation
 [This video is a step by step guide on how to create a new Linux investigation by first uploading the Intermediate Symbol File (ISF).](https://vimeo.com/780665065)
 
