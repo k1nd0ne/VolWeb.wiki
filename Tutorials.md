@@ -89,4 +89,5 @@ This video is demonstrating the VolWeb string based IOCs capabilities on a Windo
 
 
 # Tutorial - Linux investigations
-[Writing in progress...]
+[This video is a step by step guide on how to create a new Linux investigation by first uploading the Intermediate Symbol File (ISF).](https://vimeo.com/780665065)
+
