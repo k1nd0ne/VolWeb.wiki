@@ -85,7 +85,7 @@ We think that the video format is the best way for the reader to go through the 
 ## String based IOCs system
 This video is demonstrating the VolWeb string based IOCs capabilities on a Windows investigation. The String based IOC feature is only available to the Windows investigation at time of writing.
 
-[Writing in progress...]
+[This video presents how the analyst can look for string based IOCs.](https://vimeo.com/780693348)
 
 
 # Tutorial - Linux investigations
