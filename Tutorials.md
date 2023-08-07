@@ -47,17 +47,16 @@ docker-compose build
 docker-compose up -d
 ```
 
-The nginx logs can be found in the **/ngnix/log** folder.
-By default the admin and user accounts created will have the following credentials:
+**By default the admin and user accounts created will have the following credentials:**
 ```
 admin:password
 user:password
 ```
-You can create more analyst accounts via the Django administration panel -> `https://[VOLWEB HOSTED IP]/admin.`
+You can create more analyst accounts via the Django administration panel -> `https://[VOLWEB HOSTED IP]/admin.` and use the above admin account to change them.
 
 ## 📄 Important Note
 
-The admin account cannot create analysis. Only use this account for analyst account creation and don't forget to change the passwords.
+**The admin account cannot create analysis. Only use this account for analyst account creation from the django admin panel and don't forget to change the passwords.**
 
 ## 🔄 Reset
 
