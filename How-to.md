@@ -11,13 +11,15 @@ To setup the dev environment follow these steps :
 
 ## Configure docker dev environment
 ```
-cd docker
+cd VolWeb/docker
+cp .env.dev.example .env
 docker-compose -f docker-compose-dev.yml up
 ```
 
-Run migrations and launch the webservice.
+In a new terminal, run migrations and launch the webservice.
 
 ```
+cd VolWeb
 python3 manage.py makemigrations
 python3 manage.py migrate
 python3 manage.py initadmin
@@ -25,11 +27,13 @@ python3 manage.py runserver
 ```
 
 ## Launch celery
+In a new terminal, you will need to start a celery worker so the analysis tasks can be launced.
 ```
-celery -A investigations worker --loglevel=INFO
+cd VolWeb/
+celery -A VolWeb worker --loglevel=INFO
 ```
 
 Once your feature has been developed, update the settings to production and test your code with the production docker-compose.yaml
-Don't forget to clean the case directory.
+
 
 **VolWeb is in active development your features may take time to be integrated**  
