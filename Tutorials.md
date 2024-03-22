@@ -60,3 +60,6 @@ cd ./VolWeb/docker
 docker-compose down -v
 ```
 
+# 🛠 Tutorial - deploying VolWeb on a local computer.
+
+If you want to test VolWeb without going throught all of the step of the production deployement requirements follow this tutorial.
