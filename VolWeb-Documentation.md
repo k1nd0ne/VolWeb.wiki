@@ -36,6 +36,8 @@ openssl req -new -x509 -key .privkey.pem > ./fullchain.pem
 > [!CAUTION]
 > Set the FQDN/IP address of the VolWeb instance when signing your certificates. If you choose to use MINIO on a different server, make sure to sign the minio certificate for this server FQDN/IP and change the env file accordingly. Make sure that the privkey and fullchain files respectively have the same name as the example above.
 
+If you are using an FQDN for the VolWeb platform, make sure to edit the nginx configuration file in `VolWeb/docker/nginx/nginx.conf`
+
 ## First start
 >[!IMPORTANT]
 > You'll need an internet connexion to pull the images (or to have them already pulled in your airgapped environnement).
