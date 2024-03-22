@@ -1,51 +1,48 @@
-# 🛠 Tutorial - Installing and deploying VolWeb
+# 🛠 Tutorial - deploying VolWeb in a production environnement
 
-In this tutorial, the reader will learn step by step how the VolWeb platform can be deployed.
+In this tutorial, the reader will learn step by step how the VolWeb platform can be deployed in production.
 
-Volweb is fully dockerized and can be deployed in a production environment.
+In order to deploy VolWeb in you lab, you need to understand it's different components. The image bellow is giving a wide view of the technologies and protocoles involved.
 
-In order to deploy Volweb, you should follow these steps:
+<img width="1038" alt="image" src="https://github.com/k1nd0ne/VolWeb/assets/27780432/0de2c068-e8fa-453a-bdbc-dbb641628fa7">
 
-Download and install docker & docker-compose : https://docs.docker.com/compose/install/
+You will need the following requirements: 
+- The docker & docker-compose tool : https://docs.docker.com/compose/install/
+- The latest release of VolWeb : https://github.com/k1nd0ne/VolWeb/releases
 
-Download the latest release of VolWeb : https://github.com/k1nd0ne/VolWeb/releases
+## Preparing your environnement.
 
-Navigate to the VolWeb directory and edit the **./docker/secret/volweb.env** file and add the secret information.
+In order to deploy VolWeb in a production environnement. You will need two X509 certificates: 
+
+- One certificate for the Min.IO S3 Storage
+- One certificate for the VolWeb Platform
+
+Here is an example on how to generate a self-signed certificate for Minio or VolWeb:
+```
+openssl genrsa > ./privkey.pem
+openssl req -new -x509 -key .privkey.pem > ./fullchain.pem
+```
+> [!CAUTION]
+> If your are creating self-signed certificates, make sure that it is trusted by your browser. It is recommanded to generated certificate using a trusted CA.
+
+- Copy the certificates to `./VolWeb/docker/nginx/ssl/` **for the VolWeb platform**.
+- Copy the certificates to `./VolWeb/docker/minio/` **for the MINIO instance**.
+
+> [!CAUTION]
+> Set the FQDN/IP address of the VolWeb instance when signing your certificates. If you choose to use MINIO on a different server, make sure to sign the minio certificate for this server FQDN/IP and change the env file accordingly. Make sure that the privkey and fullchain files respectively have the same name as the example above.
+
+## First start
+>[!IMPORTANT]
+> You'll need an internet connexion to pull the images (or to have them already pulled in your airgapped environnement).
+
+Start the platform by using the following commands: 
 
 ```
-POSTGRES_USER=volweb
-POSTGRES_PASSWORD=volweb
-POSTGRES_DB=volweb
-
-DATABASE=postgres
-DATABASE_HOST=postgresdb
-DATABASE_PORT=5432
-
-DJANGO_SECRET=SECRET_KEY_HERE
-
-RABBITMQ_DEFAULT_USER=admin
-RABBITMQ_DEFAULT_PASS=mypass
-
-BROKER_URL=amqp://admin:mypass@rabbitmq3:5672
-
-DEBUG_MODE=False
-
-VT_API_KEY="YOUR_VT_API_KEY_HERE"
+cd VolWeb/docker
+docker-compose up
 ```
 
-Next, add your ssl certificate into the **nginx/ssl** folder (generated via certbot or openssl for example):
-```
-openssl genrsa > ./VolWeb/docker/nginx/ssl/privkey.pem
-openssl req -new -x509 -key ./VolWeb/docker/nginx/ssl/privkey.pem > ./VolWeb/docker/nginx/ssl/fullchain.pem
-```
-**Don't forget to fill the different fields in the openssl certificate configuration. Make sure that the privkey and fullchain files respectively have the same name as the example above.**
-
-Finally, build the images and run compose.
-```
-cd ./VolWeb/docker
-docker-compose build
-docker-compose up -d
-```
+Navigate to https://fqdn-or-ip-of-volweb/
 
 **By default the admin and user accounts created will have the following credentials:**
 ```
@@ -54,39 +51,12 @@ user:password
 ```
 You can create more analyst accounts via the Django administration panel -> `https://[VOLWEB HOSTED IP]/admin.` and use the above admin account to change them.
 
-## 📄 Important Note
-
-**The admin account cannot create analysis. Only use this account for analyst account creation from the django admin panel and don't forget to change the passwords.**
-
 ## 🔄 Reset
 
 ⚠️ This procedure will delete all the uploaded memory dumps & database items ⚠️
 
 ```
 cd ./VolWeb/docker
-docker-compose down --rmi all --volumes
+docker-compose down -v
 ```
-
-# 🛠 Tutorial - Windows investigations
-The Windows investigation capabilities of the platform are described in this tutorial.
-We think that the video format is the best way for the reader to go through the tutorials quickly.
-
-## 🔨 Investigation creation
-[This video is a step by step guide on how to create a new Windows investigation.](https://vimeo.com/758009267)
-
-
-## 🖋 Tagging and Reporting
-
-[This video is demonstrating the tagging capabilities of the framework and how to extract them from a Markdown auto-generated report.](https://vimeo.com/758314304)
-
-
-## 🧬 File reputation with Virus Total
-
-[This video is demonstrating how the analyst can check for a file reputation using the VirusTotal API](https://vimeo.com/780742758)
-
-
-# 🛠 Tutorial - Linux investigations
-
-## 🔨 Investigation creation
-[This video is a step by step guide on how to create a new Linux investigation by first uploading the Intermediate Symbol File (ISF).](https://vimeo.com/780665065)
 
