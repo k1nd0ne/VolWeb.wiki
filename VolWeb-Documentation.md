@@ -82,14 +82,24 @@ In order to contribute :
 ## Setup your dev environment
 To setup the dev environment follow these steps :
 
-## Configure docker dev environment
+### Configure docker dev environment
 ```
 cd VolWeb/docker
 cp .env.dev.example .env
 docker-compose -f docker-compose-dev.yml up
 ```
 
-In a new terminal, run migrations and launch the webservice.
+### Configure your python3 environnement
+In a new terminal, setup a python3 virtual env and install the dependencies
+
+```
+cd Volweb
+python3 -m venv ./venv
+pip3 install -r requirements.txt
+source ./venv/bin/activate
+```
+
+Next, apply all the migrations, init the default accounts and launch the webserver:
 
 ```
 cd VolWeb
