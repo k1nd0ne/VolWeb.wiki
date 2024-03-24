@@ -5,24 +5,21 @@ This wiki describes the VolWeb application in order to:
 
 > This documentation will evolve with the community's needs and contributions.
 
-# 🛠 Tutorial - Deploying VolWeb in a Production Environment
+# 🛠 Tutorial - Standard Deployment in a Production Environment
 
 In this tutorial, the reader will learn, step by step, how the VolWeb platform can be deployed in production.
 
 To deploy VolWeb in your lab, you need to understand its different components. The image below provides a broad view of the technologies and protocols involved.
 
-<img width="1038" alt="image" src="https://github.com/k1nd0ne/VolWeb/assets/27780432/0de2c068-e8fa-453a-bdbc-dbb641628fa7">
+<img width="800" alt="image" src="https://github.com/k1nd0ne/VolWeb/assets/27780432/0de2c068-e8fa-453a-bdbc-dbb641628fa7">
 
-You will need the following requirements:
+First, you will need the following requirements:
 - Docker & docker-compose tool: https://docs.docker.com/compose/install/
 - The latest release of VolWeb: https://github.com/k1nd0ne/VolWeb/releases
 
 ## Preparing Your Environment
 
-To deploy VolWeb in a production environment, you will need two X509 certificates:
-
-- One certificate for the Min.IO S3 Storage
-- One certificate for the VolWeb Platform
+To deploy VolWeb in a production environment, you will need a X509 certificates:
 
 Here is an example of how to generate a self-signed certificate for MinIO or VolWeb:
 ```
@@ -30,17 +27,30 @@ openssl genrsa > ./privkey.pem
 openssl req -new -x509 -key ./privkey.pem > ./fullchain.pem
 ```
 > [!CAUTION]
-> If you are creating self-signed certificates, ensure they are trusted by your browser. It is recommended to generate certificates using a trusted CA.
+> If you are creating self-signed certificates, ensure it is trusted by your browser. It is recommended to generate certificates using a trusted CA.
 
-- Copy the certificates to `./VolWeb/docker/nginx/ssl/` **for the VolWeb platform**.
-- Copy the certificates to `./VolWeb/docker/minio/` **for the MINIO instance**.
+- Copy the certificates to `./VolWeb/docker/nginx/ssl/privkey.pem` and `./VolWeb/docker/nginx/ssl/fullchain.pem` **for the VolWeb platform**.
+- Copy the certificates to `./VolWeb/docker/minio/privkey.pem` and  `./VolWeb/docker/minio/fullchain.pem` **for the MINIO instance**.
 
 > [!CAUTION]
 > Set the FQDN/IP address of the VolWeb instance when signing your certificates. If you choose to use MINIO on a different server, ensure to sign the MinIO certificate for this server's FQDN/IP and change the env file accordingly. Ensure that the `privkey` and `fullchain` files respectively have the same names as the example above.
 
 If you are using an FQDN for the VolWeb platform, be sure to edit the nginx configuration file in `VolWeb/docker/nginx/nginx.conf`
 
+### Configure the environment variables
+
+You will need to create and configure the environement variables to fill all the necessary secrets. For this perform the bellow actions:
+
+```shell
+cd VolWeb/docked
+cp .env.prod.example .env
+vim .env (or any text editor)
+```
+
+Modify the necessary variables to meet your requirements.
+
 ## First Start
+
 >[!IMPORTANT]
 > You'll need an internet connection to pull the images (or to have them already pulled in your air-gapped environment).
 
@@ -59,16 +69,99 @@ Navigate to https://fqdn-or-ip-of-volweb/
 admin:password
 user:password
 ```
-You can create more analyst accounts via the Django administration panel -> `https://[VOLWEB HOSTED IP]/admin.` and use the above admin account to modify them.
+You can create more analyst accounts and change the passwords via the Django administration panel -> `https://[VOLWEB HOSTED IP]/admin.` and use the above admin account to modify them.
 
-## Cleaning
+# 🛠 Tutorial - Deploying VolWeb using AWS as a S3 storage solution
 
-⚠️ This procedure will delete all the uploaded memory dumps & database items ⚠️
+In this tutorial, the reader will learn, step by step, how the VolWeb platform can be deployed in production using AWS instead of MINIO as the storage solution. Before performing this task you need to understand the different components involved, the image below provides a broad view of the technologies and protocols involved.
+
+<img width="817" alt="image" src="https://github.com/k1nd0ne/VolWeb/assets/27780432/c4aa50f6-45a3-491a-948b-805833c41a04">
+
+First, you will need the following requirements:
+- Docker & docker-compose tool: https://docs.docker.com/compose/install/
+- The latest release of VolWeb: https://github.com/k1nd0ne/VolWeb/releases
+- An AWS account with the possibility of creating buckets, an AWS client ID and KEY.
+
+## Preparing Your Environment
+
+To deploy VolWeb in a production environment, you will need a X509 certificates:
+
+Here is an example of how to generate a self-signed certificate for MinIO or VolWeb:
+```
+openssl genrsa > ./privkey.pem
+openssl req -new -x509 -key ./privkey.pem > ./fullchain.pem
+```
+> [!CAUTION]
+> If you are creating self-signed certificates, ensure it is trusted by your browser. It is recommended to generate certificates using a trusted CA.
+
+- Copy the certificates to `./VolWeb/docker/nginx/ssl/privkey.pem` and `./VolWeb/docker/nginx/ssl/fullchain.pem`.
+
+If you are using an FQDN for the VolWeb platform, be sure to edit the nginx configuration file in `VolWeb/docker/nginx/nginx.conf`
+
+
+### Configure the environment variables
+
+You will need to create and configure the environement variables to fill all the necessary secrets. For this perform the bellow actions:
 
 ```shell
-cd ./VolWeb/docker
-docker-compose down -v
+cd VolWeb/docked
+cp .env.aws.example .env
+vim .env (or any text editor)
 ```
+
+Modify the necessary variables to meet your requirements.
+
+## First Start
+
+>[!IMPORTANT]
+> You'll need an internet connection to pull the images (or to have them already pulled in your air-gapped environment).
+
+Start the platform by using the following commands:
+
+```shell
+cd VolWeb/docker
+docker-compose up
+```
+
+Navigate to https://fqdn-or-ip-of-volweb/
+
+**By default, the admin and user accounts created will have the following credentials:**
+
+```
+admin:password
+user:password
+```
+
+You can create more analyst accounts and change the passwords via the Django administration panel -> `https://[VOLWEB HOSTED IP]/admin.` and use the above admin account to modify them.
+
+### Creating cases and uploading evidences
+
+Using AWS with the VolWeb platform requires some requirements. After creating a case in the VolWeb UI you can upload any memory image via [VolWeb-Scripts](https://github.com/forensicxlab/VolWeb-Scripts) without trouble. However if you want to upload memory images from the VolWeb platform, you will need to authorize CORS to the bucket ID linked to the case. For this, navigate to your AWS bucket authorizations via the Web Browser or the aws SDK and add the following CORS policy: 
+
+```json
+[
+    {
+        "AllowedHeaders": [
+            "*"
+        ],
+        "AllowedMethods": [
+            "GET",
+            "PUT",
+            "POST",
+            "DELETE"
+        ],
+        "AllowedOrigins": [
+            "*" // OR https://volweb-fqdn for better security.
+        ],
+        "ExposeHeaders": [
+            "x-amz-server-side-encryption",
+            "x-amz-request-id",
+            "x-amz-id-2",
+            "ETag"
+        ],
+```
+
+This will allow the VolWeb platform to upload evidences to your bucket.
 
 # 🛠 Tutorial - Deploying VolWeb on a Local Computer or Contributing
 
