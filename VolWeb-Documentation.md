@@ -147,3 +147,7 @@ VolWeb is not meant to replace the volatility3 CLI, indeed some plugins are miss
 ```
 > [!NOTE]
 > You can retrive the evidence location by going to the minio instance or fetching the evidence metadata via the expose VolWeb REST API.
+
+## Tip 4: Ask for help! 
+
+If you need support for deploying VolWeb in your lab, open an issue or contact us directly via k1nd0ne@mail.com.
