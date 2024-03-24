@@ -149,6 +149,7 @@ VolWeb is not meant to replace the Volatility3 CLI; indeed, some plugins are mis
 ```
 > [!NOTE]
 > You can retrieve the evidence location by going to the MinIO instance or fetching the evidence metadata via the exposed VolWeb REST API.
+> More info about the interaction with the REST API and example scripts here: https://github.com/forensicxlab/VolWeb-Scripts
 
 ## Tip 4: Ask for Help!
 
