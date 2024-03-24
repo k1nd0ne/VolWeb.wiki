@@ -1,48 +1,50 @@
-This wiki is describing the VolWeb application in order to:
-- Help the sysadmin to deploy the platform in a production environnement.
-- Help an investigator deploy a local version of the platform 
-- Help the potential contributors of the project to setup the development environnement to test & propose new features.
+This wiki describes the VolWeb application in order to:
+- Help the sysadmin deploy the platform in a production environment.
+- Assist an investigator in deploying a local version of the platform.
+- Aid potential contributors of the project in setting up the development environment to test & propose new features.
 
-# 🛠 Tutorial - deploying VolWeb in a production environnement
+> This documentation will evolve with the community's needs and contributions.
 
-In this tutorial, the reader will learn step by step how the VolWeb platform can be deployed in production.
+# 🛠 Tutorial - Deploying VolWeb in a Production Environment
 
-In order to deploy VolWeb in you lab, you need to understand it's different components. The image bellow is giving a wide view of the technologies and protocoles involved.
+In this tutorial, the reader will learn, step by step, how the VolWeb platform can be deployed in production.
+
+To deploy VolWeb in your lab, you need to understand its different components. The image below provides a broad view of the technologies and protocols involved.
 
 <img width="1038" alt="image" src="https://github.com/k1nd0ne/VolWeb/assets/27780432/0de2c068-e8fa-453a-bdbc-dbb641628fa7">
 
-You will need the following requirements: 
-- The docker & docker-compose tool : https://docs.docker.com/compose/install/
-- The latest release of VolWeb : https://github.com/k1nd0ne/VolWeb/releases
+You will need the following requirements:
+- Docker & docker-compose tool: https://docs.docker.com/compose/install/
+- The latest release of VolWeb: https://github.com/k1nd0ne/VolWeb/releases
 
-## Preparing your environnement.
+## Preparing Your Environment
 
-In order to deploy VolWeb in a production environnement. You will need two X509 certificates: 
+To deploy VolWeb in a production environment, you will need two X509 certificates:
 
 - One certificate for the Min.IO S3 Storage
 - One certificate for the VolWeb Platform
 
-Here is an example on how to generate a self-signed certificate for Minio or VolWeb:
+Here is an example of how to generate a self-signed certificate for MinIO or VolWeb:
 ```
 openssl genrsa > ./privkey.pem
-openssl req -new -x509 -key .privkey.pem > ./fullchain.pem
+openssl req -new -x509 -key ./privkey.pem > ./fullchain.pem
 ```
 > [!CAUTION]
-> If your are creating self-signed certificates, make sure that it is trusted by your browser. It is recommanded to generated certificate using a trusted CA.
+> If you are creating self-signed certificates, ensure they are trusted by your browser. It is recommended to generate certificates using a trusted CA.
 
 - Copy the certificates to `./VolWeb/docker/nginx/ssl/` **for the VolWeb platform**.
 - Copy the certificates to `./VolWeb/docker/minio/` **for the MINIO instance**.
 
 > [!CAUTION]
-> Set the FQDN/IP address of the VolWeb instance when signing your certificates. If you choose to use MINIO on a different server, make sure to sign the minio certificate for this server FQDN/IP and change the env file accordingly. Make sure that the privkey and fullchain files respectively have the same name as the example above.
+> Set the FQDN/IP address of the VolWeb instance when signing your certificates. If you choose to use MINIO on a different server, ensure to sign the MinIO certificate for this server's FQDN/IP and change the env file accordingly. Ensure that the `privkey` and `fullchain` files respectively have the same names as the example above.
 
-If you are using an FQDN for the VolWeb platform, make sure to edit the nginx configuration file in `VolWeb/docker/nginx/nginx.conf`
+If you are using an FQDN for the VolWeb platform, be sure to edit the nginx configuration file in `VolWeb/docker/nginx/nginx.conf`
 
-## First start
+## First Start
 >[!IMPORTANT]
-> You'll need an internet connexion to pull the images (or to have them already pulled in your airgapped environnement).
+> You'll need an internet connection to pull the images (or to have them already pulled in your air-gapped environment).
 
-Start the platform by using the following commands: 
+Start the platform by using the following commands:
 
 ```shell
 cd VolWeb/docker
@@ -51,15 +53,15 @@ docker-compose up
 
 Navigate to https://fqdn-or-ip-of-volweb/
 
-**By default the admin and user accounts created will have the following credentials:**
+**By default, the admin and user accounts created will have the following credentials:**
 
 ```
 admin:password
 user:password
 ```
-You can create more analyst accounts via the Django administration panel -> `https://[VOLWEB HOSTED IP]/admin.` and use the above admin account to change them.
+You can create more analyst accounts via the Django administration panel -> `https://[VOLWEB HOSTED IP]/admin.` and use the above admin account to modify them.
 
-## 🔄 Reset
+## Cleaning
 
 ⚠️ This procedure will delete all the uploaded memory dumps & database items ⚠️
 
@@ -68,20 +70,20 @@ cd ./VolWeb/docker
 docker-compose down -v
 ```
 
-# 🛠 Tutorial - deploying VolWeb on a local computer or contributing.
+# 🛠 Tutorial - Deploying VolWeb on a Local Computer or Contributing
 
-If you want to test VolWeb without going throught all of the step of the production deployement requirements or to contribute to this project follow this tutorial.
+If you wish to test VolWeb without going through all the steps of the production deployment requirements or to contribute to this project, follow this tutorial.
 
-The project is opened for contribution, please follow the guideline bellow :
+The project is open for contribution, please follow the guidelines below:
 
-In order to contribute :
+To contribute:
 - Make a proposition first by opening an issue.
 - **OR** contact me directly via k1nd0ne@mail.com.
 
-## Setup your dev environment
-To setup the dev environment follow these steps :
+## Set Up Your Dev Environment
+To set up the dev environment, follow these steps:
 
-### Configure docker dev environment
+### Configure Docker Dev Environment
 
 ```shell
 cd VolWeb/docker
@@ -89,17 +91,17 @@ cp .env.dev.example .env
 docker-compose -f docker-compose-dev.yml up
 ```
 
-### Configure your python3 environnement
-In a new terminal, setup a python3 virtual env and install the dependencies
+### Configure Your Python3 Environment
+In a new terminal, set up a Python3 virtual env and install the dependencies
 
 ```shell
-cd Volweb
+cd VolWeb
 python3 -m venv ./venv
 pip3 install -r requirements.txt
 source ./venv/bin/activate
 ```
 
-Next, apply all the migrations, init the default accounts and launch the webserver:
+Next, apply all the migrations, initialize the default accounts, and launch the web server:
 
 ```shell
 cd VolWeb
@@ -109,35 +111,35 @@ python3 manage.py initadmin
 python3 manage.py runserver
 ```
 
-### Launch celery
-In a new terminal, you will need to start a celery worker so the analysis tasks can be launced.
+### Launch Celery
+In a new terminal, you will need to start a celery worker so the analysis tasks can be launched.
 ```shell
 cd VolWeb/
 celery -A VolWeb worker --loglevel=INFO
 ```
 
-Once your feature has been developed, update the settings to production and test your code with the production docker-compose.yaml
-**VolWeb is in active development your features may take time to be integrated depending on the roadmap**
+Once your feature has been developed, update the settings to production and test your code with the production docker-compose.yaml.
+**VolWeb is in active development; your features may take time to be integrated depending on the roadmap.**
 
-# Using VolWeb : Best Pratice guide
+# Using VolWeb: Best Practice Guide
 
-The following sections will help you use VolWeb and optimize the performances of VolWeb.
+The following sections will help you use VolWeb and optimize the performance of the VolWeb platform.
 
-## Tip 1: Choosing the right memomry image format.
+## Tip 1: Choosing the Right Memory Image Format
 
-Before uploading your memory image to the VolWeb platform, it's recommended to use a raw format in order for perform less translation operations.
+Before uploading your memory image to the VolWeb platform, it's recommended to use a raw format in order to perform fewer translation operations.
 
-> Example: Consider converting a vmem image and the associated vmss to a raw image then uploading the result to the VolWeb platform.
+> Example: Consider converting a vmem image and the associated vmss to a raw image, then uploading the result to the VolWeb platform.
 
-## Tip 2: Check the results of the analysis
-When an analysis is done, you can check the result produced by each plugin. Bellow is the signification of each status:
+## Tip 2: Check the Results of the Analysis
+When an analysis is done, you can check the results produced by each plugin. Below is the meaning of each status:
 
-- "Success" : The plugin produced a result.
-- "Failed" : The plugin produced no result.
-- "Unsatified": There is a missing a symbol requirement. Consider importing the right ISF.
+- "Success": The plugin produced a result.
+- "Failed": The plugin produced no result.
+- "Unsatisfied": There is a missing symbol requirement. Consider importing the correct ISF.
 
-## Tip 3: Don't stop using the volatility3 CLI. 
-VolWeb is not meant to replace the volatility3 CLI, indeed some plugins are missing and will be integrated once we found the right visualisation method for it. Volatility3 v2.5.2 CLI provides the hability to perform your analysis on the remote min.IO bucket containing you evidence. Here is how to can still use the volatility3 cli with the VolWeb platform: 
+## Tip 3: Don't Stop Using the Volatility3 CLI
+VolWeb is not meant to replace the Volatility3 CLI; indeed, some plugins are missing and will be integrated once we find the right visualization method for them. Volatility3 v2.5.2 CLI provides the ability to perform your analysis on the remote Min.IO bucket containing your evidence. Here is how you can still use the Volatility3 CLI with the VolWeb platform:
 
 ```shell
 ~» export AWS_ENDPOINT_URL="https://your-minio/volweb-instance:9000"
@@ -146,8 +148,8 @@ VolWeb is not meant to replace the volatility3 CLI, indeed some plugins are miss
 ~» vol -f bucketID/Name_Of_The_Evidence.raw windows.pstree
 ```
 > [!NOTE]
-> You can retrive the evidence location by going to the minio instance or fetching the evidence metadata via the expose VolWeb REST API.
+> You can retrieve the evidence location by going to the MinIO instance or fetching the evidence metadata via the exposed VolWeb REST API.
 
-## Tip 4: Ask for help! 
+## Tip 4: Ask for Help!
 
-If you need support for deploying VolWeb in your lab, open an issue or contact us directly via k1nd0ne@mail.com.
+If you need support deploying VolWeb in your lab, open an issue or contact us directly via k1nd0ne@mail.com.
