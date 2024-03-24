@@ -44,7 +44,7 @@ If you are using an FQDN for the VolWeb platform, make sure to edit the nginx co
 
 Start the platform by using the following commands: 
 
-```
+```shell
 cd VolWeb/docker
 docker-compose up
 ```
@@ -52,6 +52,7 @@ docker-compose up
 Navigate to https://fqdn-or-ip-of-volweb/
 
 **By default the admin and user accounts created will have the following credentials:**
+
 ```
 admin:password
 user:password
@@ -62,16 +63,14 @@ You can create more analyst accounts via the Django administration panel -> `htt
 
 ⚠️ This procedure will delete all the uploaded memory dumps & database items ⚠️
 
-```
+```shell
 cd ./VolWeb/docker
 docker-compose down -v
 ```
 
-# 🛠 Tutorial - deploying VolWeb on a local computer.
+# 🛠 Tutorial - deploying VolWeb on a local computer or contributing.
 
-If you want to test VolWeb without going throught all of the step of the production deployement requirements follow this tutorial.
-
-# 🛠 How-to - Contributing to VolWeb
+If you want to test VolWeb without going throught all of the step of the production deployement requirements or to contribute to this project follow this tutorial.
 
 The project is opened for contribution, please follow the guideline bellow :
 
@@ -83,7 +82,8 @@ In order to contribute :
 To setup the dev environment follow these steps :
 
 ### Configure docker dev environment
-```
+
+```shell
 cd VolWeb/docker
 cp .env.dev.example .env
 docker-compose -f docker-compose-dev.yml up
@@ -92,7 +92,7 @@ docker-compose -f docker-compose-dev.yml up
 ### Configure your python3 environnement
 In a new terminal, setup a python3 virtual env and install the dependencies
 
-```
+```shell
 cd Volweb
 python3 -m venv ./venv
 pip3 install -r requirements.txt
@@ -101,7 +101,7 @@ source ./venv/bin/activate
 
 Next, apply all the migrations, init the default accounts and launch the webserver:
 
-```
+```shell
 cd VolWeb
 python3 manage.py makemigrations
 python3 manage.py migrate
@@ -109,15 +109,41 @@ python3 manage.py initadmin
 python3 manage.py runserver
 ```
 
-## Launch celery
+### Launch celery
 In a new terminal, you will need to start a celery worker so the analysis tasks can be launced.
-```
+```shell
 cd VolWeb/
 celery -A VolWeb worker --loglevel=INFO
 ```
 
 Once your feature has been developed, update the settings to production and test your code with the production docker-compose.yaml
+**VolWeb is in active development your features may take time to be integrated depending on the roadmap**
 
+# Using VolWeb : Best Pratice guide
 
-**VolWeb is in active development your features may take time to be integrated**  
+The following sections will help you use VolWeb and optimize the performances of VolWeb.
 
+## Tip 1: Choosing the right memomry image format.
+
+Before uploading your memory image to the VolWeb platform, it's recommended to use a raw format in order for perform less translation operations.
+
+> Example: Consider converting a vmem image and the associated vmss to a raw image then uploading the result to the VolWeb platform.
+
+## Tip 2: Check the results of the analysis
+When an analysis is done, you can check the result produced by each plugin. Bellow is the signification of each status:
+
+- "Success" : The plugin produced a result.
+- "Failed" : The plugin produced no result.
+- "Unsatified": There is a missing a symbol requirement. Consider importing the right ISF.
+
+## Tip 3: Don't stop using the volatility3 CLI. 
+VolWeb is not meant to replace the volatility3 CLI, indeed some plugins are missing and will be integrated once we found the right visualisation method for it. Volatility3 v2.5.2 CLI provides the hability to perform your analysis on the remote min.IO bucket containing you evidence. Here is how to can still use the volatility3 cli with the VolWeb platform: 
+
+```shell
+~» export AWS_ENDPOINT_URL="https://your-minio/volweb-instance:9000"
+~» export AWS_ACCESS_KEY_ID=REDACTED
+~» export AWS_SECRET_ACCESS_KEY=REDACTED
+~» vol -f bucketID/Name_Of_The_Evidence.raw windows.pstree
+```
+> [!NOTE]
+> You can retrive the evidence location by going to the minio instance or fetching the evidence metadata via the expose VolWeb REST API.
