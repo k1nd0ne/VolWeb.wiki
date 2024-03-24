@@ -153,3 +153,8 @@ VolWeb is not meant to replace the Volatility3 CLI; indeed, some plugins are mis
 ## Tip 4: Ask for Help!
 
 If you need support deploying VolWeb in your lab, open an issue or contact us directly via k1nd0ne@mail.com.
+
+## Tip 5: Use the admin panel
+
+If you are the administrator of VolWeb, use the admin panel located at https://volweb-uri/admin. 
+You will be able to create, modify, delete users. You'll also be able to flush evidences if needed. Some evidences might stall because of an unidenfied bug, you can delete them from the admin panel (they will be deleted automaticaly from the s3 bucket too).
