@@ -224,6 +224,7 @@ Next, apply all the migrations, initialize the default accounts, and launch the 
 
 ```shell
 cd VolWeb
+source ./venv/bin/activate
 python3 manage.py makemigrations
 python3 manage.py migrate
 python3 manage.py initadmin
