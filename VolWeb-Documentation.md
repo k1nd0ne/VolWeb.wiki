@@ -181,7 +181,7 @@ To set up the dev environment, follow these steps:
 ```shell
 cd VolWeb/docker
 cp .env.dev.example .env
-docker-compose -f docker-compose-dev.yml up
+docker-compose -f docker-compose-dev.yaml up
 ```
 
 ### Configure Your Python3 Environment
@@ -191,8 +191,34 @@ In a new terminal, set up a Python3 virtual env and install the dependencies
 cd VolWeb
 python3 -m venv ./venv
 pip3 install -r requirements.txt
-source ./venv/bin/activate
 ```
+
+Edit the `venv/bin/activate` file (on Linux/MacOs) and export the following env: 
+
+```
+export CSRF_TRUSTED_ORIGINS=http://localhost:8000/
+export WEBSOCKET_URL=ws://localhost:8000/
+
+export AWS_ENDPOINT_URL=http://localhost:9000/
+export AWS_ENDPOINT_HOST=localhost:9000
+export AWS_REGION=""
+
+export POSTGRES_USER=volweb
+export POSTGRES_PASSWORD=volweb
+export POSTGRES_DB=volweb
+
+export DATABASE=postgres
+export DATABASE_HOST=localhost
+export DATABASE_PORT=5432
+
+export AWS_ACCESS_KEY_ID=user
+export AWS_SECRET_ACCESS_KEY=password
+
+export BROKER_HOST=localhost
+export BROKER_PORT=6379
+```
+
+Activate the virutal env: `source ./venv/bin/activate`
 
 Next, apply all the migrations, initialize the default accounts, and launch the web server:
 
@@ -205,9 +231,10 @@ python3 manage.py runserver
 ```
 
 ### Launch Celery
-In a new terminal, you will need to start a celery worker so the analysis tasks can be launched.
+In a new terminal, you will need to start a celery worker so the analysis tasks can be launched. (Make sure to also activate the venv).
 ```shell
 cd VolWeb/
+source ./venv/bin/activate
 celery -A VolWeb worker --loglevel=INFO
 ```
 
