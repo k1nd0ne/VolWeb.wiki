@@ -165,15 +165,14 @@ This will allow the VolWeb platform to upload evidences to your bucket.
 
 # 🛠 Tutorial - Deploying VolWeb on a Local Computer or Contributing
 
-If you wish to test VolWeb without going through all the steps of the production deployment requirements or to contribute to this project, follow this tutorial.
-
-The project is open for contribution, please follow the guidelines below:
-
 To contribute:
 - Make a proposition first by opening an issue.
 - **OR** contact me directly via k1nd0ne@mail.com.
 
+If you wish to test VolWeb without going through all the steps of the production deployment requirements or to contribute to this project, follow this tutorial.
+
 ## Set Up Your Dev Environment
+
 To set up the dev environment, follow these steps:
 
 ### Configure Docker Dev Environment
