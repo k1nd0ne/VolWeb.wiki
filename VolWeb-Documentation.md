@@ -42,7 +42,7 @@ If you are using an FQDN for the VolWeb platform, be sure to edit the nginx conf
 You will need to create and configure the environement variables to fill all the necessary secrets. For this perform the bellow actions:
 
 ```shell
-cd VolWeb/docked
+cd VolWeb/docker
 cp .env.prod.example .env
 vim .env (or any text editor)
 ```
