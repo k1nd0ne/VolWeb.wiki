@@ -189,6 +189,7 @@ In a new terminal, set up a Python3 virtual env and install the dependencies
 ```shell
 cd VolWeb
 python3 -m venv ./venv
+source ./venv/bin/activate
 pip3 install -r requirements.txt
 ```
 
