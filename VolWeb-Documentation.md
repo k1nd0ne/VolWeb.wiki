@@ -39,7 +39,7 @@ If you are using an FQDN for the VolWeb platform, be sure to edit the nginx conf
 
 ### Configure the environment variables
 
-You will need to create and configure the environement variables to fill all the necessary secrets. For this perform the bellow actions:
+You will need to create and configure the environment variables to fill all the necessary secrets. For this perform the bellow actions:
 
 ```shell
 cd VolWeb/docker
@@ -62,6 +62,9 @@ docker-compose up
 ```
 
 Navigate to https://fqdn-or-ip-of-volweb/
+
+> [!CAUTION]
+> If you are using self sign certificates without adding them in your browser's trusted CA, navigate to https://fqdn-or-ip-of-volweb:9000 to accept the risks or else you won't be able to upload evidences from VolWeb.
 
 **By default, the admin and user accounts created will have the following credentials:**
 
