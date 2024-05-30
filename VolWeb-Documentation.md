@@ -154,7 +154,7 @@ Using AWS with the VolWeb platform requires some requirements. After creating a 
             "DELETE"
         ],
         "AllowedOrigins": [
-            "*" // OR https://volweb-fqdn for better security.
+            "*"
         ],
         "ExposeHeaders": [
             "x-amz-server-side-encryption",
@@ -162,6 +162,9 @@ Using AWS with the VolWeb platform requires some requirements. After creating a 
             "x-amz-id-2",
             "ETag"
         ],
+        "MaxAgeSeconds": 3000
+    }
+]
 ```
 
 This will allow the VolWeb platform to upload evidences to your bucket.
