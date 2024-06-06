@@ -11,7 +11,7 @@ In this tutorial, the reader will learn, step by step, how the VolWeb platform c
 
 To deploy VolWeb in your lab, you need to understand its different components. The image below provides a broad view of the technologies and protocols involved.
 
-<img width="800" alt="image" src="https://github.com/k1nd0ne/VolWeb/assets/27780432/b1cd71a8-69fb-4044-a06a-783d9977513b">
+<img width="1000" alt="image" src="https://github.com/k1nd0ne/VolWeb/assets/27780432/05d399ee-503b-4708-847e-64dfafd62d44">
 
 First, you will need the following requirements:
 - Docker & docker-compose tool: https://docs.docker.com/compose/install/
