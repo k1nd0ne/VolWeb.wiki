@@ -151,7 +151,8 @@ Using AWS with the VolWeb platform requires some requirements. After creating a 
             "GET",
             "PUT",
             "POST",
-            "DELETE"
+            "DELETE",
+            "HEAD"
         ],
         "AllowedOrigins": [
             "*"
