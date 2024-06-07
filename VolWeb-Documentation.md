@@ -11,7 +11,7 @@ In this tutorial, the reader will learn, step by step, how the VolWeb platform c
 
 To deploy VolWeb in your lab, you need to understand its different components. The image below provides a broad view of the technologies and protocols involved.
 
-<img width="1000" alt="image" src="https://github.com/k1nd0ne/VolWeb/assets/27780432/05d399ee-503b-4708-847e-64dfafd62d44">
+<img width="1000" alt="image" src="https://github.com/k1nd0ne/VolWeb/assets/27780432/34d41c97-c9ee-4595-a858-fac2d9a81dbc">
 
 First, you will need the following requirements:
 - Docker & docker-compose tool: https://docs.docker.com/compose/install/
@@ -281,7 +281,7 @@ VolWeb is not meant to replace the Volatility3 CLI; indeed, some plugins are mis
 
 ## Tip 4: Ask for Help!
 
-If you need support deploying VolWeb in your lab, open an issue or contact us directly via k1nd0ne@mail.com.
+If you need support deploying VolWeb in your lab, use the discussions to ask for help, propose new features, ... : https://github.com/k1nd0ne/VolWeb/discussions
 
 ## Tip 5: Use the admin panel
 
