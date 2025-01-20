@@ -171,7 +171,7 @@ In a new terminal, you will need to start a celery worker so the analysis tasks 
 cd VolWeb/backend
 source ./venv/bin/activate
 source .env.dev
-celery -A VolWeb worker --loglevel=INFO
+celery -A backend worker --loglevel=INFO
 ```
 
 ### Setup the frontend
