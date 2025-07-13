@@ -129,6 +129,24 @@ Using AWS with the VolWeb platform requires some requirements. After creating a 
 
 This will allow the VolWeb platform to bind evidences that are located in your buckets.
 
+
+# 🛠 Tutorial - Deploying VolWeb with Kubernetes
+
+We have created a sample kubernetes manifest file in order to make a quick deployment. 
+
+Do to this, edit the `.env` file with your context configuration and perform the following actions:
+
+```
+# Create the secret for your TLS certificates
+kubectl -n volweb create secret tls volweb-tls --cert=fullchain.pem --key=privkey.pem 
+# Create the volweb secrets for the env
+kubectl -n volweb create secret generic volweb-secrets --from-env-file=.env
+# Launch
+kubectl -n volweb apply -f volweb.yaml
+```
+
+Feel free to tweak the manifest if you want specific configurations.
+
 # 🛠 Tutorial - Deploying VolWeb on a Local Computer or Contributing
 
 To contribute:
